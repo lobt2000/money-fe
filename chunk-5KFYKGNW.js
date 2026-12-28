@@ -1,0 +1,1 @@
+import{Ia as t}from"./chunk-2E4RCVYD.js";var i=class e{transform(r){return(r??"").replace(/(.{4})(?=.)/g,"$1 ")}static \u0275fac=function(n){return new(n||e)};static \u0275pipe=t({name:"wallet",type:e,pure:!0})};export{i as a};
