@@ -1,8 +1,8 @@
-# Money
+# Money: client
 
-Web client of the Money e-wallet: pay other people, deposit and withdraw, follow your history and chat live.
-Angular 21 (standalone, signals, zoneless) and Angular Material. The API is
-[money-be](https://github.com/lobt2000/money-be).
+Web client for Money, an e-wallet app where users register, pay each other by wallet number and chat about their payments.
+
+**Stack:** Angular 21, Angular Material, TypeScript. Server: [money-be](https://github.com/lobt2000/money-be)
 
 ## Run it
 
