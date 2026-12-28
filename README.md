@@ -1,4 +1,8 @@
-# MoneyFe
+# Money: client
+
+Web client for Money, an e-wallet app where users register, pay each other by wallet number and chat about their payments.
+
+**Stack:** Angular 17, TypeScript. Server: [money-be](https://github.com/lobt2000/money-be)
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.6.
 
