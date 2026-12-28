@@ -1,28 +1,15 @@
-import { ApplicationConfig } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
-
-import { routes } from './app.routes';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { AuthInterceptor } from './services/interceptors/auth-interceptor.service';
-import { provideToastr } from 'ngx-toastr';
-import { ErrorCatchingInterceptor } from './services/interceptors/error-catching-interceptor.service';
+import { type ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { routes } from './app.routes';
+import { apiInterceptor } from './core/api.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
-    provideAnimationsAsync(),
-    provideAnimationsAsync(),
-    provideHttpClient(
-      withInterceptors([AuthInterceptor, ErrorCatchingInterceptor]),
-    ),
-    provideToastr({
-      timeOut: 10000,
-      positionClass: 'toast-bottom-left',
-      preventDuplicates: true,
-      progressBar: true,
-      newestOnTop: true,
-      closeButton: true,
-    }),
+    provideHttpClient(withInterceptors([apiInterceptor])),
+    { provide: MAT_FORM_FIELD_DEFAULT_OPTIONS, useValue: { appearance: 'outline' } },
   ],
 };

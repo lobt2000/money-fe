@@ -1,60 +1,67 @@
-import { Routes } from '@angular/router';
-import { authGuard } from './guards/auth.guard';
+import type { Routes } from '@angular/router';
+import { guestGuard, signedInGuard } from './core/guards';
 
 export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'home' },
   {
     path: 'login',
-    loadComponent: () =>
-      import('./modules/login/login.component').then((m) => m.LoginComponent),
+    title: 'Sign in · Money',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./pages/auth/login').then((m) => m.Login),
   },
   {
     path: 'registration',
-    loadComponent: () =>
-      import('./modules/registration/registration.component').then(
-        (m) => m.RegistrationComponent,
-      ),
+    title: 'Create account · Money',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./pages/auth/registration').then((m) => m.Registration),
   },
   {
-    path: 'wait-email/:title',
-    loadComponent: () =>
-      import('./shared/components/wait-email/wait-email.component').then(
-        (m) => m.WaitEmailComponent,
-      ),
-  },
-  {
-    path: 'forget-password',
-    loadComponent: () =>
-      import(
-        './shared/components/forget-password/forget-password.component'
-      ).then((m) => m.ForgetPasswordComponent),
+    path: 'wait-email/:reason',
+    title: 'Check your email · Money',
+    loadComponent: () => import('./pages/auth/wait-email').then((m) => m.WaitEmail),
   },
   {
     path: 'verification',
-    loadComponent: () =>
-      import('./shared/components/verification/verification.component').then(
-        (m) => m.VerificationComponent,
-      ),
+    title: 'Confirm email · Money',
+    loadComponent: () => import('./pages/auth/verification').then((m) => m.Verification),
+  },
+  {
+    path: 'forget-password',
+    title: 'Forgot password · Money',
+    loadComponent: () => import('./pages/auth/forget-password').then((m) => m.ForgetPassword),
   },
   {
     path: 'reset-password',
-    loadComponent: () =>
-      import(
-        './shared/components/reset-password/reset-password.component'
-      ).then((m) => m.ResetPasswordComponent),
+    title: 'New password · Money',
+    loadComponent: () => import('./pages/auth/reset-password').then((m) => m.ResetPassword),
   },
   {
     path: 'home',
-    loadChildren: () =>
-      import('./modules/home/home.routes').then((m) => m.routes),
-    canActivate: [authGuard],
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./pages/shell').then((m) => m.Shell),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'payment' },
+      {
+        path: 'payment',
+        title: 'Send money · Money',
+        loadComponent: () => import('./pages/payment/payment').then((m) => m.Payment),
+      },
+      {
+        path: 'transfers',
+        title: 'Transfers · Money',
+        loadComponent: () => import('./pages/transfers/transfers').then((m) => m.Transfers),
+      },
+      {
+        path: 'history',
+        title: 'History · Money',
+        loadComponent: () => import('./pages/history/history').then((m) => m.History),
+      },
+      {
+        path: 'chat',
+        title: 'Chat · Money',
+        loadComponent: () => import('./pages/chat/chat').then((m) => m.Chat),
+      },
+    ],
   },
-  {
-    path: '**',
-    redirectTo: 'login',
-  },
-  {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: 'login',
-  },
+  { path: '**', redirectTo: 'home' },
 ];

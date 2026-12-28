@@ -1,15 +1,11 @@
-FROM node:latest AS build
-
-WORKDIR /money-fe
-
-COPY . /money-fe
-
-RUN npm install
-RUN npm install -g @angular/cli
-
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY . .
+RUN npm run build
 
-EXPOSE 4200
-
-CMD  npm run start
-
+FROM nginx:1.27-alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/money-fe/browser /usr/share/nginx/html
+EXPOSE 80

@@ -1,5 +1,5 @@
+/** Development: the dev server forwards /api and /ws to the API (see proxy.json). */
 export const environment = {
-  production: false,
-  API: 'http://localhost:4200',
-  websocketApi: 'ws://127.0.0.1:3000/ws'
+  apiUrl: '/api/v1',
+  socketUrl: '/ws',
 };

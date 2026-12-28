@@ -1,34 +1,30 @@
-# MoneyFe
+# Money
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.0.6.
+Web client of the Money e-wallet: pay other people, deposit and withdraw, follow your history and chat live.
+Angular 21 (standalone, signals, zoneless) and Angular Material. The API is
+[money-be](https://github.com/lobt2000/money-be).
 
-## Requirements to launch the project
-    Node.js: Ensure Node.js is installed (v14+ is recommended for Angular). Angular relies on Node.js for running its build tools.
+## Run it
 
-    Package Manager: Use npm (comes with Node.js) or Yarn to manage project dependencies.
+Needs Node.js 22.12 or newer.
 
-    Angular CLI: Install Angular CLI globally. It provides a command-line interface for Angular development.
+1. In `money-be`, run `npm install` and `npm run dev:local`. It starts the API with a temporary database and demo
+   users, listed in `scripts/seed-data.ts` there.
+2. Here, run `npm install` and `npm start`, then open <http://localhost:4200>.
 
-## Commands to run the project:
+The dev server forwards `/api` and `/ws` to `localhost:3000`, see `proxy.json`. The address of the production API is
+in `src/environments/environment.prod.ts`.
 
-    For build project : Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+| Command          | What it does                                       |
+| ---------------- | -------------------------------------------------- |
+| `npm run build`  | Production build in `dist/`                        |
+| `npm test`       | Unit tests                                         |
+| `npm run lint`   | ESLint, templates included                         |
+| `npm run deploy` | Publishes to GitHub Pages. CI does this for `main` |
 
-    For only run : Run `npm run start` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Structure
 
-## Description of the project
-
-The Money Platform is a comprehensive financial management system designed to provide users with a seamless and secure way to handle their digital transactions. Here’s an overview of its key features:
-
-    User Registration and E-Wallet Management:
-
-        User Accounts: Each user can register on the platform to create a personal account.
-        E-Wallets: Upon registration, users are assigned their own e-wallet, which serves as a digital repository for their funds.
-
-    Financial Transactions:
-
-        Peer-to-Peer Payments: Users can transfer money to other users using their e-wallet numbers, facilitating easy and direct financial transactions.
-        Deposits and Withdrawals: The platform supports depositing money into and withdrawing funds from users' e-wallets to and from their credit cards, ensuring flexible management of funds.
-
-    Communication:
-
-        In-App Chat: Users can engage in real-time conversations within the platform, allowing them to discuss their financial operations and transactions securely with other wallet owners.
+- `src/app/core`: session, API services, interceptor, guards, live messages
+- `src/app/pages`: one folder per page; `shell.ts` holds the navigation
+- `src/app/shared`: pipes, validators, dialogs and small components
+- `src/styles.scss`: theme and design tokens. Change colours and spacing here

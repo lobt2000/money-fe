@@ -1,85 +1,140 @@
-// Custom Theming for Angular Material
-// For more information: https://material.angular.io/guide/theming
-@use "@angular/material" as mat;
-// Plus imports for other components in your app.
+@use '@angular/material' as mat;
 
-// Include the common styles for Angular Material. We include this here so that you only
-// have to load a single css file for Angular Material in your app.
-// Be sure that you only ever include this mixin once!
-@include mat.core();
+:root {
+  color-scheme: dark;
 
-// Define the palettes for your theme using the Material Design palettes available in palette.scss
-// (imported above). For each palette, you can optionally specify a default, lighter, and darker
-// hue. Available color palettes: https://material.io/design/color/
-$money-fe-primary: mat.define-palette(mat.$indigo-palette);
-$money-fe-accent: mat.define-palette(mat.$pink-palette, A200, A100, A400);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius: 16px;
 
-// The warn palette is optional (defaults to red).
-$money-fe-warn: mat.define-palette(mat.$red-palette);
+  --page: #101615;
+  --surface: #18211f;
+  --surface-raised: #212c2a;
+  --line: #31403d;
+  --text: #edf4f2;
+  --text-muted: #a3b5b1;
+  --positive: #6fdc9f;
+  --negative: #ffb86b;
+}
 
-// Create the theme object. A theme consists of configurations for individual
-// theming systems such as "color" or "typography".
-$money-fe-theme: mat.define-light-theme(
-  (
-    color: (
-      primary: $money-fe-primary,
-      accent: $money-fe-accent,
-      warn: $money-fe-warn,
-    ),
-    typography: mat.define-typography-config(),
-    density: 0,
-  )
-);
+html {
+  height: 100%;
 
-// Include theme styles for core and each component used in your app.
-// Alternatively, you can import and @include the theme mixins for each component
-// that you are using.
-@include mat.all-component-themes($money-fe-theme);
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+        theme-type: dark,
+      ),
+      typography: Inter,
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(
+    (
+      surface: #18211f,
+      surface-container: #212c2a,
+      surface-container-high: #212c2a,
+      on-surface: #edf4f2,
+      on-surface-variant: #a3b5b1,
+      outline: #6b807b,
+      outline-variant: #31403d,
+    )
+  );
+}
 
-/* You can add global styles to this file, and also import other style files */
-* {
-  padding: 0;
-  margin: 0;
+*,
+*::before,
+*::after {
   box-sizing: border-box;
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 body {
-  width: 100%;
-  height: 100%;
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif !important;
-}
-
-html,
-body {
-  height: 100%;
-}
-body {
+  min-height: 100%;
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--page);
+  color: var(--text);
+  font:
+    400 1rem/1.5 Inter,
+    system-ui,
+    sans-serif;
 }
 
-@import "./assets/style/styles";
-@import "ngx-toastr/toastr";
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
 
-.component-background {
+ul {
+  list-style: none;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+.card {
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* Pages with a single narrow column: a heading, a card, a form. */
+.page {
+  display: grid;
+  gap: var(--space-5);
   width: 100%;
-  height: 100vh;
-  @include flex-box(row, wrap, center, center);
-  background-color: rgb(48, 47, 47);
-  position: relative;
-  overflow: hidden;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
 }
 
-.mat-mdc-text-field-wrapper {
-  border-bottom-right-radius: var(
-    --mdc-filled-text-field-container-shape
-  ) !important;
-  border-bottom-left-radius: var(
-    --mdc-filled-text-field-container-shape
-  ) !important;
+.form {
+  display: grid;
+  gap: var(--space-2);
 }
 
-.mat-mdc-button-disabled .mdc-button__label {
-  color: rgba(255, 255, 255, 0.767) !important;
+.muted {
+  color: var(--text-muted);
+}
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
+
+.empty {
+  padding: var(--space-6) var(--space-4);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.wallet-number,
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation-duration: 0.01ms !important;
+  }
 }

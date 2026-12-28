@@ -1,0 +1,54 @@
+.page {
+  max-width: 720px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+li:not(.empty) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+mat-icon {
+  color: var(--text-muted);
+}
+
+.details {
+  display: grid;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.small {
+  font-size: 0.8125rem;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.void {
+  text-decoration: line-through;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}

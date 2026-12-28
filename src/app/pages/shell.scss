@@ -1,0 +1,72 @@
+:host {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  height: 100dvh;
+}
+
+main {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+}
+
+a {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: var(--space-2);
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--surface-raised);
+    color: var(--text);
+  }
+
+  &.active {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+}
+
+.account {
+  align-self: center;
+  margin-top: auto;
+}
+
+.email {
+  padding: var(--space-2) var(--space-4);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  :host {
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  }
+
+  nav {
+    grid-row: 2;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: var(--space-1) var(--space-2);
+    border-top: 1px solid var(--line);
+    border-right: 0;
+  }
+
+  .account {
+    margin-top: 0;
+  }
+}

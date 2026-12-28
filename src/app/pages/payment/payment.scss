@@ -1,0 +1,26 @@
+.wallet {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #006a6a, #00424a);
+  color: #d5f2ef;
+}
+
+.balance {
+  margin-bottom: var(--space-4);
+  color: #fff;
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.wallet-number {
+  color: #fff;
+  font-size: 1.125rem;
+  letter-spacing: 0.04em;
+}
+
+button {
+  margin-top: var(--space-3);
+}

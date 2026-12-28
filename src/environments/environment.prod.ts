@@ -1,5 +1,4 @@
 export const environment = {
-  production: true,
-  API: 'https://money-be.onrender.com',
-  websocketApi: 'wss://money-be.onrender.com/ws'
+  apiUrl: 'https://money-be.onrender.com/api/v1',
+  socketUrl: 'wss://money-be.onrender.com/ws',
 };

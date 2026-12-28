@@ -1,12 +1,6 @@
+# The production build. It talks to the API set in src/environments/environment.prod.ts
 services:
-  moneyfe:
-    image: moneyfe
+  web:
     build: .
     ports:
-      - "4200:4200"
-    networks:
-      - app-network
-
-networks:
-  app-network:
-    external: true
+      - '127.0.0.1:4200:80'

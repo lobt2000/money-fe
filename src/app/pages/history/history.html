@@ -1,0 +1,86 @@
+<div class="page">
+  <h1>History</h1>
+
+  <form (submit)="$event.preventDefault(); find()">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Find by transaction ID</mat-label>
+      <input matInput [formControl]="search" autocomplete="off" />
+      <button mat-icon-button matSuffix type="submit" aria-label="Find"><mat-icon>search</mat-icon></button>
+    </mat-form-field>
+  </form>
+
+  @if (found(); as items) {
+    <section class="card">
+      <header>
+        <h2>Search result</h2>
+        <button mat-button type="button" (click)="clearSearch()">Show all</button>
+      </header>
+      <ul>
+        @for (item of items; track item.id) {
+          <ng-container [ngTemplateOutlet]="entry" [ngTemplateOutletContext]="{ $implicit: item }" />
+        } @empty {
+          <li class="empty">You have no transaction with this ID</li>
+        }
+      </ul>
+    </section>
+  } @else {
+    @for (day of days(); track day.date.toDateString()) {
+      <section class="card">
+        <header>
+          <h2>{{ day.date | day }}</h2>
+          <p class="muted amount">{{ day.total | currency }}</p>
+        </header>
+        <ul>
+          @for (item of day.items; track item.id) {
+            <ng-container [ngTemplateOutlet]="entry" [ngTemplateOutletContext]="{ $implicit: item }" />
+          }
+        </ul>
+      </section>
+    } @empty {
+      @if (loaded()) {
+        <p class="card empty">Nothing here yet. Make a deposit or send some money</p>
+      }
+    }
+    @if (hasMore()) {
+      <button mat-stroked-button [disabled]="busy()" (click)="loadMore()">Show older</button>
+    }
+  }
+</div>
+
+<ng-template #entry let-item>
+  <li>
+    <mat-icon aria-hidden="true">{{ item.amount > 0 ? 'south_west' : 'north_east' }}</mat-icon>
+    <div class="details">
+      <p>{{ labelOf(item) }} {{ item.wallet ? (item.wallet | wallet) : item.card }}</p>
+      @if (item.comment) {
+        <p>“{{ item.comment }}”</p>
+      }
+      <p class="muted small">
+        {{ item.date | date: 'HH:mm' }}
+        @if (statusOf(item)) {
+          · {{ statusOf(item) }}
+        }
+      </p>
+      <p class="muted small id">ID {{ item.id }}</p>
+      @if (item.status === 'Pending' && item.action === 'income') {
+        <p class="actions">
+          <button mat-flat-button [disabled]="busy()" (click)="setStatus(item, 'Success')">Accept</button>
+          <button mat-stroked-button [disabled]="busy()" (click)="setStatus(item, 'Cancel')">Decline</button>
+        </p>
+      } @else if (item.status === 'Success' && item.action === 'payment' && item.id === latestId()) {
+        <p class="actions">
+          <button mat-stroked-button [disabled]="busy()" (click)="setStatus(item, 'Revert')">Revert</button>
+        </p>
+      }
+    </div>
+    <p
+      class="amount"
+      [class.positive]="item.status === 'Success' && item.amount > 0"
+      [class.negative]="item.status === 'Success' && item.amount < 0"
+      [class.muted]="item.status !== 'Success'"
+      [class.void]="item.status === 'Cancel' || item.status === 'Revert'"
+    >
+      {{ item.amount | currency }}
+    </p>
+  </li>
+</ng-template>
